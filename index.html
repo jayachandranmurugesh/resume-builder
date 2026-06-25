@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Resume Builder — 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Lora:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <!-- html2pdf for in-browser PDF export (works offline once cached) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">▤</span>
+      <div>
+        <h1>Resume Builder</h1>
+        <span class="tagline">2026 templates · no sign-up · export to PDF</span>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <button id="btn-sample" class="btn ghost" title="Load example data">Load sample</button>
+      <button id="btn-reset" class="btn ghost" title="Clear everything">Reset</button>
+      <button id="btn-download" class="btn ghost" title="Quick PDF (image-based — text not selectable; less ATS-friendly)">↓ Quick PDF</button>
+      <button id="btn-print" class="btn primary" title="Recommended: opens print dialog → choose 'Save as PDF'. Keeps text selectable & ATS-friendly.">Save as PDF (best)</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- ============ EDITOR PANE ============ -->
+    <section class="editor" id="editor">
+      <div class="panel">
+        <div class="panel-head">
+          <h2>1 · Choose a template</h2>
+        </div>
+        <div class="template-grid" id="template-grid"></div>
+
+        <div class="control-row">
+          <label class="control">
+            <span>Accent color</span>
+            <input type="color" id="accent-color" value="#2563eb" />
+          </label>
+          <label class="control">
+            <span>Font scale</span>
+            <input type="range" id="font-scale" min="0.85" max="1.15" step="0.01" value="1" />
+          </label>
+          <label class="control">
+            <span>Paper</span>
+            <select id="paper-size">
+              <option value="a4">A4</option>
+              <option value="letter">US Letter</option>
+            </select>
+          </label>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head"><h2>2 · Your details</h2></div>
+
+        <details class="section" open>
+          <summary>Personal info</summary>
+          <div class="grid-2">
+            <label>Full name<input data-bind="name" placeholder="Alex Morgan" /></label>
+            <label>Job title<input data-bind="title" placeholder="Senior Product Designer" /></label>
+            <label>Email<input data-bind="email" placeholder="alex@email.com" /></label>
+            <label>Phone<input data-bind="phone" placeholder="+1 555 123 4567" /></label>
+            <label>Location<input data-bind="location" placeholder="San Francisco, CA" /></label>
+            <label>Website<input data-bind="website" placeholder="alexmorgan.design" /></label>
+            <label>LinkedIn<input data-bind="linkedin" placeholder="linkedin.com/in/alex" /></label>
+            <label>GitHub<input data-bind="github" placeholder="github.com/alex" /></label>
+          </div>
+        </details>
+
+        <details class="section" open>
+          <summary>Professional summary</summary>
+          <label>Summary
+            <textarea data-bind="summary" rows="4" placeholder="A short pitch — who you are, your strengths, and what you're looking for."></textarea>
+          </label>
+        </details>
+
+        <details class="section" open>
+          <summary>Experience</summary>
+          <div id="list-experience" class="repeatable"></div>
+          <button class="btn add" data-add="experience">+ Add experience</button>
+        </details>
+
+        <details class="section">
+          <summary>Education</summary>
+          <div id="list-education" class="repeatable"></div>
+          <button class="btn add" data-add="education">+ Add education</button>
+        </details>
+
+        <details class="section">
+          <summary>Projects</summary>
+          <div id="list-projects" class="repeatable"></div>
+          <button class="btn add" data-add="projects">+ Add project</button>
+        </details>
+
+        <details class="section">
+          <summary>Skills</summary>
+          <label>Skills (comma separated)
+            <textarea data-bind="skills" rows="3" placeholder="Figma, User Research, Prototyping, Design Systems"></textarea>
+          </label>
+        </details>
+
+        <details class="section">
+          <summary>Certifications & Languages</summary>
+          <label>Certifications (one per line)
+            <textarea data-bind="certifications" rows="3" placeholder="AWS Certified Solutions Architect — 2025"></textarea>
+          </label>
+          <label>Languages (comma separated)
+            <input data-bind="languages" placeholder="English (Native), Spanish (Fluent)" />
+          </label>
+        </details>
+      </div>
+
+      <p class="autosave-note" id="autosave-note">Saved locally in your browser ·</p>
+    </section>
+
+    <!-- ============ PREVIEW PANE ============ -->
+    <section class="preview-pane">
+      <div class="preview-toolbar">
+        <span id="page-meta">Live preview</span>
+        <div class="zoom">
+          <button id="zoom-out" class="btn icon">−</button>
+          <span id="zoom-label">Fit</span>
+          <button id="zoom-in" class="btn icon">+</button>
+        </div>
+      </div>
+      <div class="preview-scroll" id="preview-scroll">
+        <div class="page" id="resume-page">
+          <div id="resume-root"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="templates.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
